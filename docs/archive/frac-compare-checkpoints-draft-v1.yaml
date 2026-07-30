@@ -1,0 +1,218 @@
+# [ARCHIVED 2026-07-30] 구 스키마(design-spec §1) 기반 체크포인트 초안 v1.
+# docs/packs/frac-compare.yaml (신형 팩 스키마)로 대체됨.
+# 이 초안의 리뷰 결정(범위 제외, band 균형, high 오개념 3종, 성취기준 코드 확인)
+# 중 일부가 팩·decisions.md에 미반영 상태 — 대조 보고는 정리 보고서 참조.
+#
+# ============================================================================
+# 분수 크기 비교 — 체크포인트 초안
+# 스키마: docs/design-spec.md §1  ·  근거: docs/decisions.md (확정 대장)
+#
+# ⚠ 리뷰 전 초안이다. 구현에 사용 금지.
+# ⚠ achievement_standard: [4수01-11](크기 비교)은 웹 검색으로 확인됨.
+#   [4수01-09](등분할 도입)·[4수01-10](단위분수 관계)은 추정 — KICE
+#   학생평가지원포털(stas.moe.go.kr)에서 원문 대조 후 확정할 것.
+#
+# 범위: 3학년 크기 비교 단원 기준. 1과의 비교(가분수)·동치 분수는 범위 초과로
+#       제외 확정 (리뷰 1차, 2026-07-30). 기준량(전체가 다르면)은 유지.
+# 오개념 difficulty_band 분포: low 4 / mid 3 / high 3 (총 10)
+# probes 발화는 전부 모르미 목소리(8살 반말, 판정 금지, 자기 상태 보고 + 부탁)
+#   - counterexample: 아이 규칙을 극단값에 성실히 적용
+#   - prerequisite:  오개념 뿌리로 한 칸 하강
+#   - analogous:     이미 통과한(선수) 체크포인트로 되돌림
+# ============================================================================
+
+unit: frac-compare
+title: 분수의 크기 비교
+
+checkpoints:
+
+  # ──────────────────────────────────────────────────────── 기초 사슬
+  - id: frac-comp-01
+    achievement_standard: "4수01-09"   # 등분할 분수 도입 — 2022 코드 -09 추정, KICE 원문 대조 필요
+    prerequisites: []
+    correct_knowledge: "분수는 전체를 똑같은 크기로 나눈 것에서만 말할 수 있다."
+    misconceptions:
+      - id: mis-count-only
+        description: "조각 개수만 맞으면 등분이라고 생각한다 (크기 무시)"
+        error_rule: "크기를 무시하고 조각 수가 n이면 한 조각을 1/n로 판정"
+        utterance_template: "이것도 {n}조각이니까 한 조각은 1/{n}이지!"
+        difficulty_band: low
+        probes:
+          counterexample: "그럼 내가 케이크를 부스러기 하나랑 나머지 통째로, 이렇게 2조각으로 잘라도 부스러기가 케이크의 반인 거네? 나 그 부스러기 받으면 엄청 손해 볼 것 같은데…"
+          prerequisite: "똑같이 나눈다는 게 뭘 똑같게 하는 거야? 개수를 똑같이 하는 거야, 크기를 똑같이 하는 거야? 나 둘이 헷갈려."
+          analogous: "색종이 반 접기 할 때 왜 모서리를 딱 맞춰서 접었더라? 아무렇게나 접어도 반이 되는 거였나… 나 기억이 잘 안 나."
+    pass_expressions:
+      - "크기가 똑같게 나눠야 해"
+      - "조각이 다 같은 크기여야 분수야"
+      - "크기가 다르면 4조각이어도 4분의 1이 아니야"
+      - "겹쳐봤을 때 딱 맞아야 해"
+    probe_rule: "4조각 그림 두 개(등분/비등분)를 보여주고 '한 조각이 1/4인 것'을 고르게 한다."
+    probe_transfer: "원이 아니라 긴 리본 그림. 6조각인데 크기가 다른 리본과 같은 리본 중 '한 조각이 1/6인 것' 고르기 (모양·방향을 바꿔 규칙 암기로는 못 풀게)."
+
+  - id: frac-comp-02
+    achievement_standard: "4수01-09"   # 등분할 분수 도입 — 2022 코드 -09 추정, KICE 원문 대조 필요
+    prerequisites: [frac-comp-01]
+    correct_knowledge: "아래 수(분모)는 전체를 몇 조각으로 나눴는지, 위 수(분자)는 그중 몇 조각인지를 나타낸다."
+    misconceptions:
+      - id: mis-flipped-notation
+        description: "분모와 분자를 거꾸로 쓴다"
+        error_rule: "n조각 중 k조각을 n/k 로 표기 (위아래 반전)"
+        utterance_template: "{n}조각 중에 {k}개니까 {n} 먼저 쓰고… {n}/{k}다!"
+        difficulty_band: low
+        probes:
+          counterexample: "네 말대로 하면 케이크 100조각 중에 1개 먹은 게 100/1이 되네? 나 한 입밖에 안 먹었는데 백이라고 쓰니까 뭔가 엄청 많아 보여… 나 여기서 막혔어."
+          prerequisite: "아래 칸에 쓰는 수는 뭘 세서 쓰는 거야? 나눈 조각을 세는 거야, 색칠한 조각을 세는 거야? 나 어느 쪽인지 모르겠어."
+          analogous: "아까 똑같이 4조각으로 나눴을 때 한 조각을 4분의 1이라고 불렀잖아. 그때 4가 위에 있었나 아래에 있었나… 나 가물가물해."
+    pass_expressions:
+      - "아래에는 나눈 조각 수, 위에는 색칠한 조각 수"
+      - "몇 조각으로 나눴는지가 아래야"
+      - "아래 먼저 쓰고 위에 쓰는 거야"
+    probe_rule: "5조각 중 2조각이 색칠된 그림을 분수로 쓰게 한다."
+    probe_transfer: "방향 반전 — 분수 3/8을 먼저 주고 맞는 그림을 고르게 한다 (쓰기→읽기)."
+
+  - id: frac-comp-03
+    achievement_standard: "4수01-10"   # 단위분수 등 분수 관계 이해 (2022, 검색 근거 확보)
+    prerequisites: [frac-comp-01, frac-comp-02]
+    correct_knowledge: "단위분수 1/□는 전체를 □조각으로 똑같이 나눈 것 중 한 조각이다."
+    misconceptions:
+      - id: mis-unit-is-count
+        description: "1/n을 'n개'라는 개수로 해석한다"
+        error_rule: "1/n 을 조각 n개로 해석"
+        utterance_template: "1/{n}? 그거 {n}개라는 뜻이지!"
+        difficulty_band: low
+        probes:
+          counterexample: "그럼 1/100은 100개나 되는 거네? 우와… 근데 케이크는 한 개뿐인데 어디서 100개가 나오지? 나 여기서 꼬여버렸어."
+          prerequisite: "위에 있는 1은 뭘 세서 1이야? 나는 케이크가 1개라서 1인 줄 알았는데, 색칠한 조각을 세는 거였나?"
+          analogous: "아까 4조각 중에 3개 색칠한 걸 3/4이라고 썼잖아. 그럼 1개만 색칠하면 뭐라고 쓰지? 나 써보고 싶은데 헷갈려."
+    pass_expressions:
+      - "나눈 것 중에 한 조각이야"
+      - "4조각으로 나눈 것 중 하나가 1/4"
+      - "위가 1이면 한 조각이라는 뜻이야"
+    probe_rule: "6등분 중 1조각이 색칠된 그림을 분수로 쓰게 한다."
+    probe_transfer: "그림 없이 말로만 — '피자를 8명이 똑같이 나누면 한 명이 먹는 양'을 분수로 말하게 한다."
+
+  # ──────────────────────────────────────────────────────── 비교 사슬
+  - id: frac-comp-04
+    achievement_standard: "4수01-11"   # 분모 같은 분수·단위분수 크기 비교 (2022, 검색 근거 확보)
+    prerequisites: [frac-comp-02, frac-comp-03]
+    correct_knowledge: "분모가 같으면 조각 크기가 같으므로 분자가 큰 쪽이 더 크다."
+    misconceptions:
+      - id: mis-smaller-numerator-bigger
+        description: "'분수는 수가 작을수록 크다'를 과잉일반화해 분자가 작은 쪽을 크다고 한다"
+        error_rule: "분모가 같을 때 분자가 작은 쪽을 큰 분수로 판정"
+        utterance_template: "분수는 작은 수가 이기는 거니까 {a}/{n}보다 {b}/{n}이 더 커!"
+        difficulty_band: mid
+        probes:
+          counterexample: "네 말대로면 피자 8조각 중에 1조각 먹은 사람이 7조각 먹은 사람보다 많이 먹은 게 되네? 나 1조각만 먹고 제일 배부르다고 해야 하나… 뭔가 이상해."
+          prerequisite: "분모가 같으면 조각 크기가 어떻게 되더라? 같은 크기였나, 다른 크기였나? 나 거기서부터 헷갈려."
+          analogous: "아까 위에 있는 수는 색칠한 조각 개수라고 했잖아. 같은 크기 조각을 3개 가진 거랑 5개 가진 거면, 개수로 생각해도 되는 건가?"
+    pass_expressions:
+      - "조각 크기가 같으니까 많이 가진 쪽이 커"
+      - "분모가 같으면 위에 수가 큰 게 커"
+      - "5개가 3개보다 많으니까 5/8이 커"
+    probe_rule: "3/8과 5/8 중 큰 것을 고르게 한다."
+    probe_transfer: "그림 없이 맥락 전환 — 같은 컵으로 3/10잔 마신 사람과 7/10잔 마신 사람 중 누가 많이 마셨는지."
+
+  - id: frac-comp-05
+    achievement_standard: "4수01-11"   # 분모 같은 분수·단위분수 크기 비교 (2022, 검색 근거 확보)
+    prerequisites: [frac-comp-03]
+    correct_knowledge: "단위분수는 분모가 클수록 작다. 같은 전체를 더 많이 나눌수록 한 조각이 작아지기 때문이다."
+    misconceptions:
+      - id: mis-bigger-denominator
+        description: "분모가 크면 분수도 크다 (분수 최대 오개념)"
+        error_rule: "1/a 와 1/b 중 분모가 큰 쪽을 큰 분수로 판정"
+        utterance_template: "{b}가 {a}보다 크니까 1/{b}가 더 커!"
+        difficulty_band: low
+        probes:
+          counterexample: "그럼 1/2보다 1/100이 훨씬 크네! 근데 나 케이크를 100명이랑 나눠 먹으면 한 조각이 그렇게 커지나…? 저번에 되게 쪼끔이었던 것 같은데."
+          prerequisite: "아래 수가 커지면 나누는 사람이 많아지는 거지? 나누는 사람이 많으면 한 사람 몫은 어떻게 되더라… 나 그것부터 모르겠어."
+          analogous: "아까 1/4은 4조각으로 나눈 것 중 하나라고 했잖아. 1/8은 8조각으로 나눈 것 중 하나고… 그럼 둘 다 그려서 대보면 되는 건가?"
+    pass_expressions:
+      - "많이 나눌수록 한 조각이 작아져"
+      - "아래 수가 크면 더 잘게 나눈 거라 작아"
+      - "나눠 먹는 사람이 많으면 조금씩 먹게 돼"
+      - "1/3이 1/4보다 커"
+    probe_rule: "1/5와 1/7 중 큰 것을 고르게 한다."
+    probe_transfer: "분수 표기 없이 상황만 — 같은 초콜릿을 3명이 나눌 때와 12명이 나눌 때 한 사람 몫 비교."
+
+  - id: frac-comp-06
+    achievement_standard: "4수01-11"   # 크기 비교 기준에 귀속 (분자 같은 비교는 지도 범위 확장분)
+    prerequisites: [frac-comp-04, frac-comp-05]
+    correct_knowledge: "분자가 같으면 조각 개수는 같고 조각 크기가 다르므로, 분모가 작은 쪽이 더 크다."
+    misconceptions:
+      - id: mis-same-num-bigger-denom
+        description: "분자가 같을 때 분모가 큰 쪽을 크다고 한다"
+        error_rule: "a/b 와 a/c 중 분모가 큰 쪽을 큰 분수로 판정"
+        utterance_template: "2/3보다 2/9가 더 커! 9가 3보다 크잖아!"
+        difficulty_band: mid
+        probes:
+          counterexample: "그러면 2/100이 2/3보다 크다는 거네? 100조각짜리에서 2개면 부스러기 2개인데, 그게 큰 덩어리 2개보다 큰 건가… 나 그림 그려보고 싶어."
+          prerequisite: "1/3이랑 1/9 중엔 뭐가 컸더라? 한 조각끼리 비교하는 거 아까 한 것 같은데 나 가물가물해."
+          analogous: "아까 단위분수는 아래 수가 작을수록 크다고 했잖아. 개수가 똑같으면 큰 조각을 가진 쪽이 이기는 건가? 나 그렇게 생각해도 되는지 봐줘."
+    pass_expressions:
+      - "개수는 같은데 조각 크기가 다르니까 큰 조각 쪽이 커"
+      - "분자가 같으면 아래 수가 작은 게 커"
+      - "3/4이 3/7보다 커"
+    probe_rule: "3/4과 3/7 중 큰 것을 고르게 한다."
+    probe_transfer: "길이 맥락 — 같은 길이 리본을 5등분한 것 2칸과 8등분한 것 2칸, 어느 쪽이 긴지."
+
+  - id: frac-comp-07
+    achievement_standard: "4수01-11"   # 크기 비교 기준에 귀속 (벤치마크 전략은 확장분)
+    prerequisites: [frac-comp-04, frac-comp-06]
+    correct_knowledge: "분자가 분모의 절반이면 1/2과 같다. 절반보다 크면 1/2보다 크고, 작으면 1/2보다 작다."
+    misconceptions:
+      - id: mis-half-of-half-is-half
+        description: "반을 또 나눈 것도 '반'이라고 부르며 1/4, 1/8을 전부 반쯤으로 여긴다"
+        error_rule: "모든 단위분수를 1/2과 비슷한 크기로 판정"
+        utterance_template: "1/4? 그것도 반 나눈 거니까 반이랑 비슷한 거지!"
+        difficulty_band: mid
+        probes:
+          counterexample: "그럼 반의 반의 반의 반도 다 반이랑 같은 거네? 계속 잘라도 안 작아지는 건가? 나 자를 때마다 조각이 점점 줄어드는 것 같았는데…"
+          prerequisite: "반이 되려면 몇 조각 중에 몇 개를 가져야 해? 2조각 중에 1개였나? 나 그것부터 다시 알고 싶어."
+          analogous: "아까 1/2이랑 1/4 중에 1/2이 크다고 했잖아. 크기가 다른데 둘 다 '반'이라고 부르면 이상하지 않나… 나 헷갈려."
+      - id: mis-gap-thinking
+        description: "모자란 조각 수가 같으면 크기가 같다고 한다 (7/8 = 3/4, 둘 다 1조각 모자라니까)"
+        error_rule: "분모-분자 차가 같으면 두 분수를 같다고 판정"
+        utterance_template: "{a}/{b}랑 {c}/{d}는 둘 다 딱 한 조각 모자라니까 똑같은 거야!"
+        difficulty_band: high
+        probes:
+          counterexample: "그러면 1/2도 한 조각 모자라니까 99/100이랑 같은 거네? 반 남은 케이크랑 거의 다 있는 케이크가 같은 양이라니… 나 뭔가 이상하게 느껴져."
+          prerequisite: "모자란 한 조각끼리는 크기가 같을까? 8조각짜리에서 빠진 한 조각이랑 4조각짜리에서 빠진 한 조각… 아까 어느 쪽이 컸더라?"
+          analogous: "아까 1/8이랑 1/4 비교했을 때 1/4이 컸잖아. 그럼 1/8만큼 모자란 거랑 1/4만큼 모자란 거면, 많이 모자란 쪽이 어느 쪽이지?"
+      - id: mis-denominator-only
+        description: "'분모가 작을수록 크다'(단위분수 규칙)를 분자가 다른 분수에도 과잉일반화한다 (1/3 > 7/9, 3이 작으니까)"
+        error_rule: "분자를 무시하고 분모가 작은 쪽을 큰 분수로 판정"
+        utterance_template: "{b}가 {d}보다 작으니까 {a}/{b}가 더 커!"
+        difficulty_band: high
+        probes:
+          counterexample: "그 방법대로면 1/2이 99/100보다도 크네? 거의 꽉 찬 케이크보다 반쪽이 더 크다니… 나 여기서 이상하게 느껴져."
+          prerequisite: "아래 수가 작을수록 크다는 건, 위가 1로 똑같을 때 얘기였던 것 같은데… 위에 수가 다르면 그대로 써도 되는 거였나? 나 거기부터 헷갈려."
+          analogous: "아까 3/4이랑 3/7 비교할 때는 위가 똑같아서 아래만 봤잖아. 지금은 위도 다른데, 반(1/2)보다 큰지부터 따져보면 되는 건가? 나 봐줘."
+    pass_expressions:
+      - "분모의 반만큼 가지면 딱 반이야"
+      - "3/6은 1/2이랑 같아"
+      - "반보다 많이 색칠됐으니까 1/2보다 커"
+    probe_rule: "4/6이 1/2보다 큰지 작은지 답하게 한다."
+    probe_transfer: "세로 눈금 맥락 — 물통의 절반 표시선과 5/8 눈금 위치 비교 (원 그림에서 세로 눈금으로 표면 전환)."
+
+  - id: frac-comp-08
+    achievement_standard: "4수01-09"   # 기준량은 등분할 분수 이해에 귀속 — 코드 -09 추정
+    prerequisites: [frac-comp-03, frac-comp-05]
+    correct_knowledge: "분수의 크기 비교는 전체(기준)가 같을 때만 할 수 있다. 전체가 다르면 같은 1/2이라도 양이 다르다."
+    misconceptions:
+      - id: mis-ignore-whole
+        description: "기준량을 무시하고 '1/2은 언제나 같은 양'이라고 한다"
+        error_rule: "전체 크기를 무시하고 분수 표기만으로 양을 판정"
+        utterance_template: "내 케이크 반이랑 네 케이크 반은 똑같아! 둘 다 1/2이잖아!"
+        difficulty_band: high
+        probes:
+          counterexample: "그럼 개미만 한 케이크의 반이랑 학교만 한 케이크의 반도 똑같은 양이네? 개미 케이크 반 먹고 배부를 수 있는 건가… 나 배고파질 것 같은데."
+          prerequisite: "1/2이라고 말할 때 '무엇의' 반인지가 먼저 있어야 하는 거였나? 나는 반이면 다 같은 반인 줄 알았어. 뭐의 반인지부터 물어봐야 해?"
+          analogous: "아까 케이크 자를 때는 전체가 케이크 한 개였잖아. 큰 케이크랑 작은 케이크면 전체부터 다른 건데, 그러면 조각 크기도 달라지나?"
+    pass_expressions:
+      - "전체가 같아야 비교할 수 있어"
+      - "뭐의 반인지 봐야 해"
+      - "큰 케이크의 반이 더 많아"
+      - "전체가 다르면 1/2끼리도 달라"
+    probe_rule: "같은 크기 원 두 개의 1/2끼리 비교하게 한다 (같다)."
+    probe_transfer: "함정형 — 큰 피자의 1/4과 작은 피자의 1/2 중 '어느 쪽이 많은지 알 수 있는가'를 답하게 한다 (표기만으로 단정 불가가 정답)."

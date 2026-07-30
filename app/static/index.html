@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>모르미</title>
+<link rel="stylesheet" href="/static/style.css?v=4">
+</head>
+<body>
+
+<!-- ================= 시작 화면 ================= -->
+<section id="startView" class="screen start">
+  <div class="start-inner">
+    <div class="start-hero" id="startHero"></div>
+    <div class="start-copy">
+      <h1>안녕! 나는 <b>모르미</b>야 <span class="wave">👋</span></h1>
+      <p>오늘도 나랑 놀래? 나 지금 뭔가 하고 있었는데…</p>
+      <button id="startBtn" class="cta">모르미 보러 가기 <span class="chev">›</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 마법의 책 (오늘의 교안) ================= -->
+<section id="bookView" class="screen book hidden">
+  <div class="book-wrap">
+    <div class="book">
+      <div class="page page-l">
+        <div class="book-tag">오늘의 교안</div>
+        <h2 id="bookTitle" class="book-title"></h2>
+        <div class="book-mormi" id="bookMormi"></div>
+        <p id="bookNote" class="book-note"></p>
+      </div>
+      <div class="spine"></div>
+      <div class="page page-r">
+        <h3 class="book-sub">모르미에게 가르쳐줄 것</h3>
+        <ol id="bookSteps" class="book-steps"></ol>
+        <button id="bookOk" class="cta wide">준비됐어! <span class="chev">›</span></button>
+      </div>
+    </div>
+    <div class="sparkles"><span>✨</span><span>✨</span><span>✨</span></div>
+  </div>
+</section>
+
+<!-- ================= 대화 화면 ================= -->
+<section id="stage" class="screen stage hidden">
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-face" id="brandFace"></div>
+      <span>모르미</span>
+    </div>
+    <!-- 세션 길이는 시간이 아니라 개념 사이클 점으로 (타이머 금지) -->
+    <div id="cycleDots" class="cycle-dots" aria-hidden="true"></div>
+    <div class="topbar-right">
+      <button id="byeBtn" class="ghost-btn" title="오늘은 그만할래">🏠</button>
+      <button id="debugToggle" class="ghost-btn" title="컨트롤러 로그">···</button>
+    </div>
+  </header>
+
+  <div class="learned-bar">
+    <span class="learned-label">모르미가 배운 것</span>
+    <div id="learnedChips" class="learned-chips">
+      <span class="learned-empty">아직 아무것도 몰라요</span>
+    </div>
+  </div>
+
+  <main class="room">
+
+    <!-- 왼쪽: 모르미 -->
+    <div class="side">
+      <div class="bubble-wrap">
+        <div id="childEcho" class="child-echo hidden"></div>
+        <div id="bubble" class="mormi-bubble">
+          <span class="dots"><span></span><span></span><span></span></span>
+        </div>
+        <button id="replayBtn" class="replay hidden" title="다시 듣기">🔊 다시 듣기</button>
+      </div>
+      <div class="mormi-stage" id="mormiStageHost">
+        <div id="mormiArt" class="mormi-art"></div>
+        <div id="sprout" class="sprout"></div>
+        <div id="growPop" class="grow-pop hidden"></div>
+      </div>
+    </div>
+
+    <!-- 오른쪽: 칠판 -->
+    <div class="boardframe">
+      <div class="board">
+        <h2 id="boardTitle" class="board-title">오늘의 문제</h2>
+        <div id="boardItems" class="board-items"></div>
+        <p id="boardNote" class="board-note hidden"></p>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- 아르미 선생님: 아이도 모르미도 막혔을 때만 나온다 -->
+  <div id="armiLayer" class="armi-layer hidden">
+    <div class="armi-card">
+      <div class="armi-head">
+<div class="armi-face" id="armiFace"></div>
+        <div>
+          <div class="armi-name">아르미 선생님</div>
+          <h3 id="armiTitle" class="armi-title"></h3>
+        </div>
+      </div>
+      <div id="armiBody" class="armi-body"></div>
+      <button id="armiOk" class="cta wide">알겠어요!</button>
+    </div>
+  </div>
+
+  <footer id="composer" class="composer">
+    <button id="micBtn" class="mic" title="말하기">🎙️</button>
+    <input id="input" type="text" placeholder="모르미에게 설명해줘!" autocomplete="off"
+           autocorrect="off" autocapitalize="off" spellcheck="false">
+    <button id="sendBtn" class="send" title="보내기">➤</button>
+  </footer>
+
+  <footer id="endBar" class="composer endbar hidden">
+    <button id="reportBtn" class="cta wide">보호자용 리포트 보기</button>
+    <button id="againBtn" class="ghost-wide">다시 하기</button>
+  </footer>
+
+</section>
+
+<!-- 컨트롤러 로그 (아이 화면 아님) -->
+<aside id="debug" class="debug hidden">
+  <div class="debug-head">
+    <b>컨트롤러 로그</b>
+    <small>아이에게는 보이지 않는 화면입니다</small>
+  </div>
+  <div id="debugBody"></div>
+</aside>
+
+<script src="/static/mormi.js?v=4"></script>
+<script src="/static/board.js?v=4"></script>
+<script src="/static/app.js?v=4"></script>
+</body>
+</html>

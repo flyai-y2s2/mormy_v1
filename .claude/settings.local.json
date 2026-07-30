@@ -1,0 +1,42 @@
+{
+  "permissions": {
+    "allow": [
+      "Skill(claude-api)",
+      "PowerShell($paths = @\\(\"$env:ProgramFiles\\\\nodejs\\\\node.exe\", \"${env:ProgramFiles\\(x86\\)}\\\\nodejs\\\\node.exe\", \"$env:LOCALAPPDATA\\\\Programs\\\\nodejs\\\\node.exe\", \"$env:APPDATA\\\\npm\\\\node.exe\"\\); foreach \\($p in $paths\\) { if \\(Test-Path $p\\) { \"FOUND: $p\" } }; $py = Get-Command python -ErrorAction SilentlyContinue; if \\($py\\) { \"python: $\\(python --version 2>&1\\)\" } else { \"python: 미설치\" }; $wg = Get-Command winget -ErrorAction SilentlyContinue; if \\($wg\\) { \"winget: 사용 가능\" } else { \"winget: 없음\" })",
+      "PowerShell(python -m pip install --quiet --upgrade anthropic fastapi \"uvicorn[standard]\" pillow 2>&1 | Select-Object -Last 5; \"---\"; python -c \"import anthropic, fastapi, uvicorn, PIL; print\\('anthropic', anthropic.__version__\\); print\\('ok'\\)\")",
+      "PowerShell(python -c \"from PIL import Image; im = Image.open\\(r'C:\\\\Users\\\\PJ08\\\\Desktop\\\\moruemi\\\\모르미 사진 예시.png'\\); print\\(im.size, im.mode\\)\")",
+      "Bash(python -c ' *)",
+      "Bash(python *)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" --max-time 4 http://127.0.0.1:8000/)",
+      "Bash(netstat -ano)",
+      "PowerShell(try { Stop-Process -Id 23216 -Force -ErrorAction Stop; \"PID 23216 종료\" } catch { \"이미 종료됨: $\\($_.Exception.Message\\)\" }; Start-Sleep -Milliseconds 800; $s = Get-NetTCPConnection -LocalPort 8000 -State Listen -ErrorAction SilentlyContinue; if \\($s\\) { \"포트 8000 아직 사용중: PID $\\($s.OwningProcess\\)\" } else { \"포트 8000 비었음\" })",
+      "Bash(curl -s -o /dev/null -w \"서버: %{http_code}\\\\n\" --max-time 5 http://127.0.0.1:8000/)",
+      "Bash(PYTHONIOENCODING=utf-8 python -c ' *)",
+      "Bash(iconv -f cp949 -t utf-8)",
+      "PowerShell(cd \"C:\\\\Users\\\\PJ08\\\\Desktop\\\\moruemi\"; \"=== 폴더 전체 파일 ===\"; Get-ChildItem -Force -File | Select-Object Name, Length | Format-Table -AutoSize; \"=== sk-ant 문자열 검색 \\(폴더 + 바탕화면\\) ===\"; $hits = Get-ChildItem -Path \"C:\\\\Users\\\\PJ08\\\\Desktop\" -Recurse -File -Force -ErrorAction SilentlyContinue | Where-Object { $_.Length -lt 200000 -and $_.Extension -notin '.png','.jpg','.exe','.dll' }; $found = $false; foreach \\($f in $hits\\) { try { $c = Get-Content $f.FullName -Raw -ErrorAction Stop; if \\($c -match 'sk-ant-\\\\w{4}'\\) { \"FOUND: $\\($f.FullName\\)\"; $found = $true } } catch {} }; if \\(-not $found\\) { \"sk-ant- 로 시작하는 키가 바탕화면 어디에도 없습니다.\" })",
+      "PowerShell(Get-NetTCPConnection *)",
+      "Bash(node -e \"1\")",
+      "PowerShell($env:Path = [Environment]::GetEnvironmentVariable\\(\"Path\",\"Machine\"\\) + \";\" + [Environment]::GetEnvironmentVariable\\(\"Path\",\"User\"\\); cd \"C:\\\\Users\\\\PJ08\\\\Desktop\\\\moruemi\"; node --version; \"--- 문법 검사 ---\"; foreach \\($f in @\\(\"app\\\\static\\\\mormi.js\",\"app\\\\static\\\\app.js\"\\)\\) { $r = node --check $f 2>&1; if \\($LASTEXITCODE -eq 0\\) { \"$f  OK\" } else { \"$f  ERROR\"; $r } })",
+      "PowerShell(Remove-Item *)",
+      "Bash(node --check app/static/app.js)",
+      "Bash(node --check app/static/board.js)",
+      "Bash(node --check app/static/mormi.js)",
+      "PowerShell(Get-ChildItem C:\\\\Users\\\\PJ08\\\\Desktop\\\\moruemi\\\\_dist | Select-Object Name, Length; \"--- 전체 크기 ---\"; \"{0:N1} MB\" -f \\(\\(Get-ChildItem C:\\\\Users\\\\PJ08\\\\Desktop\\\\moruemi -Recurse -File | Measure-Object Length -Sum\\).Sum / 1MB\\); \"--- lab 존재? ---\"; Test-Path C:\\\\Users\\\\PJ08\\\\Desktop\\\\moruemi-lab)",
+      "PowerShell(robocopy C:\\\\Users\\\\PJ08\\\\Desktop\\\\moruemi C:\\\\Users\\\\PJ08\\\\Desktop\\\\moruemi-lab /E /XD _dist __pycache__ .venv venv /XF \"모르미_배포.zip\" /NFL /NDL /NJH /NJS; if \\($LASTEXITCODE -lt 8\\) { \"복사 완료 \\(robocopy exit $LASTEXITCODE\\)\" } else { \"실패 exit $LASTEXITCODE\" })",
+      "Bash(bash \"/c/Users/PJ08/.claude/plugins/cache/claude-plugins-official/superpowers/6.2.0/skills/subagent-driven-development/scripts/task-brief\" \"docs/superpowers/plans/2026-07-29-지침서-강건화-루프.md\" 2)",
+      "Bash(git add *)",
+      "Bash(git commit -m ' *)",
+      "Bash(bash \"/c/Users/PJ08/.claude/plugins/cache/claude-plugins-official/superpowers/6.2.0/skills/subagent-driven-development/scripts/review-package\" \"docs/superpowers/plans/2026-07-29-지침서-강건화-루프.md\" 1d464c8cd3edcffb56fac764aced4f499877307e HEAD)",
+      "Bash(bash \"/c/Users/PJ08/.claude/plugins/cache/claude-plugins-official/superpowers/6.2.0/skills/subagent-driven-development/scripts/task-brief\" \"docs/superpowers/plans/2026-07-29-지침서-강건화-루프.md\" 3)",
+      "Bash(bash \"/c/Users/PJ08/.claude/plugins/cache/claude-plugins-official/superpowers/6.2.0/skills/subagent-driven-development/scripts/review-package\" \"docs/superpowers/plans/2026-07-29-지침서-강건화-루프.md\" 4fd1ec02baeaa9ebbbc12e6d2cff093619beed47 HEAD)",
+      "Bash(bash \"/c/Users/PJ08/.claude/plugins/cache/claude-plugins-official/superpowers/6.2.0/skills/subagent-driven-development/scripts/task-brief\" \"docs/superpowers/plans/2026-07-29-지침서-강건화-루프.md\" 4)",
+      "Bash(bash \"/c/Users/PJ08/.claude/plugins/cache/claude-plugins-official/superpowers/6.2.0/skills/subagent-driven-development/scripts/review-package\" \"docs/superpowers/plans/2026-07-29-지침서-강건화-루프.md\" dbbcafd1e41feebedc5630c7d541058f049968d3 HEAD)",
+      "PowerShell(python -m uvicorn app.main:app --port 8000 --host 127.0.0.1)",
+      "PowerShell($r = Invoke-WebRequest -Uri http://127.0.0.1:8000/ -UseBasicParsing; Write-Output \"GET / -> $\\($r.StatusCode\\), $\\($r.RawContentLength\\) bytes\"; $l = Invoke-RestMethod -Uri http://127.0.0.1:8000/api/lesson; Write-Output \"GET /api/lesson -> $\\($l | ConvertTo-Json -Depth 3 -Compress\\)\"; $s = Invoke-RestMethod -Uri http://127.0.0.1:8000/api/session -Method Post; Write-Output \"POST /api/session -> $\\($s | ConvertTo-Json -Depth 3 -Compress\\)\")",
+      "PowerShell(try { Get-NetTCPConnection -LocalPort 8000 -State Listen -ErrorAction Stop | ForEach-Object { Stop-Process -Id $_.OwningProcess -Force } ; \"killed\" } catch { \"free\" })",
+      "PowerShell(try { Get-NetTCPConnection -LocalPort 8000 -State Listen -ErrorAction Stop | ForEach-Object { Stop-Process -Id $_.OwningProcess -Force } ; \"test server stopped\" } catch { \"already free\" })",
+      "Bash(PYTHONIOENCODING=utf-8 python \"C:\\\\Users\\\\PJ08\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\c--Users-PJ08-Desktop-moruemi\\\\44b0df4e-0bf2-4f9a-a4eb-1bb02c0109ab\\\\scratchpad\\\\dryrun2.py\")"
+    ]
+  },
+  "enabledPlugins": {}
+}
