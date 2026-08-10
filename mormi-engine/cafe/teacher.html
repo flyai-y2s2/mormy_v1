@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>모르미 · 교사용 기록</title>
+<style>
+:root{--bg:#f6f3ec;--ink:#332a20;--line:#e0d6c4;--mint:#3aa892;--rose:#c0623f;--amber:#c9922b;--muted:#8a7c68}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:'Pretendard','Malgun Gothic',system-ui,sans-serif;line-height:1.6}
+.wrap{max-width:880px;margin:0 auto;padding:26px 18px 60px}
+h1{font-size:22px;margin:0 0 4px}
+.sub{color:var(--muted);font-size:14px;margin-bottom:20px}
+.bar{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+.bar input{flex:1;min-width:200px;border:2px solid var(--line);border-radius:10px;padding:10px;
+  font-family:inherit;font-size:15px;background:#fff}
+.bar button{border:none;background:var(--mint);color:#fff;border-radius:10px;padding:10px 20px;
+  font-weight:700;font-family:inherit;font-size:15px;cursor:pointer}
+.cards{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;min-width:130px}
+.card .n{font-size:26px;font-weight:800;color:var(--mint)}
+.card .l{font-size:13px;color:var(--muted)}
+h2{font-size:16px;margin:26px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{padding:10px 12px;text-align:left;font-size:14px;border-bottom:1px solid var(--line)}
+th{background:#efe9dd;font-size:13px}
+tr:last-child td{border-bottom:none}
+.lv{font-weight:700;white-space:nowrap}
+.lv.need{color:var(--rose)} .lv.weak{color:var(--amber)} .lv.done{color:var(--mint)}
+.sess{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:12px}
+.sess h3{margin:0 0 8px;font-size:15px}
+.sess .meta{color:var(--muted);font-size:13px;margin-bottom:10px}
+.ev{display:flex;gap:10px;padding:5px 0;font-size:14px;border-top:1px dashed var(--line);align-items:flex-start}
+.ev .t{color:var(--muted);font-variant-numeric:tabular-nums;flex:0 0 52px;font-size:13px}
+.ev .k{flex:0 0 130px;font-weight:700;font-size:13px}
+.ev .d{flex:1;min-width:0;word-break:break-word}
+.raw{background:#f3efe6;border-radius:6px;padding:1px 7px;font-family:ui-monospace,monospace;font-size:13px}
+.k.correct{color:var(--mint)} .k.wrong,.k.safety{color:var(--rose)}
+.k.ladder,.k.passed_without_answer,.k.over_budget{color:var(--amber)}
+.empty{color:var(--muted);padding:24px;text-align:center;background:#fff;border:1px solid var(--line);border-radius:12px}
+.note{background:#fff8e6;border:1px solid #e8d9a8;border-radius:10px;padding:12px 14px;font-size:14px;margin-bottom:20px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>모르미 · 교사용 기록</h1>
+  <div class="sub">등급이 아니라 <b>어느 단계에서 막혔는지</b>를 봅니다. 아이가 쓴 말은 고치지 않고 원문 그대로 보여줍니다.</div>
+
+  <div class="bar">
+    <input id="lid" placeholder="학생 ID (예: kid-a1b2c3)" />
+    <input id="token" type="password" placeholder="교사 접근 코드" autocomplete="current-password" />
+    <button id="go">기록 보기</button>
+  </div>
+
+  <div class="note">
+    숙제로 내주려면 이 주소를 보내세요 — <b><span id="hw">/cafe?learner=학생ID</span></b><br>
+    아이가 그 링크로 들어가면 기록이 이 화면에 쌓입니다.
+  </div>
+
+  <div id="out"></div>
+</div>
+
+<script>
+"use strict";
+const $ = (id)=>document.getElementById(id);
+const esc = (s)=>String(s ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+const LEVEL_CLASS = {"보충 필요":"need","개념은 아는데 문제 해결이 약함":"weak","완료":"done","진행 중":""};
+const EVENT_KO = {
+  stage_enter:"스테이지 시작", correct:"맞힘", wrong:"틀림", ladder:"힌트 단계 내려감",
+  passed_without_answer:"못 맞히고 넘어감", over_budget:"용돈 초과 → 다시 고름",
+  pick:"메뉴 고름", multi_pick:"여러 메뉴 고름", stage_clear:"스테이지 완료", safety:"부적절한 말"
+};
+
+function detail(e){
+  const bits = [];
+  if(e.beat) bits.push(`비트 <b>${esc(e.beat)}</b>`);
+  if(e.attempts) bits.push(`${e.attempts}번째 시도`);
+  if(e.rung) bits.push(`${e.rung}단계 힌트`);
+  if(e.gave_up) bits.push("'모르겠어' 누름");
+  if(e.got !== undefined && e.got !== null) bits.push(`입력 ${esc(JSON.stringify(e.got))}`);
+  if(e.value) bits.push(esc(e.value));
+  if(e.kind && e.kind !== "none") bits.push(esc(e.kind));
+  if(e.raw) bits.push(`쓴 말 <span class="raw">${esc(e.raw)}</span>`);
+  return bits.join(" · ");
+}
+
+async function load(id){
+  const out = $("out");
+  out.innerHTML = "<div class='empty'>불러오는 중…</div>";
+  let r;
+  const token = $("token").value.trim();
+  try {
+    const response = await fetch(`/cafe/report/${encodeURIComponent(id)}`, {
+      headers: token ? {Authorization:`Bearer ${token}`} : {}
+    });
+    if(response.status === 401 || response.status === 503){
+      out.innerHTML = "<div class='empty'>교사 접근 코드를 확인해 주세요.</div>"; return;
+    }
+    r = await response.json();
+  }
+  catch(e){ out.innerHTML = "<div class='empty'>서버에 연결하지 못했습니다.</div>"; return; }
+
+  if(!r.sessions || !r.sessions.length){
+    out.innerHTML = "<div class='empty'>아직 기록이 없습니다. 아이가 한 번 플레이하면 여기에 쌓입니다.</div>";
+    return;
+  }
+  const months = Object.entries(r.byMonth || {}).sort().reverse();
+  out.innerHTML = `
+    <div class="cards">
+      <div class="card"><div class="n">${r.helpTotal||0}</div><div class="l">모르미를 도와준 횟수(누적)</div></div>
+      <div class="card"><div class="n">${months.length?months[0][1]:0}</div><div class="l">이번 달 (${months.length?months[0][0]:"-"})</div></div>
+      <div class="card"><div class="n">${(r.cleared||[]).length}</div><div class="l">완료한 스테이지</div></div>
+      <div class="card"><div class="n">${r.sessions.length}</div><div class="l">기록된 세션</div></div>
+    </div>
+
+    <h2>스테이지별 성취도</h2>
+    <table><thead><tr>
+      <th>스테이지</th><th>성취도</th><th>틀린 횟수</th><th>힌트 하강</th><th>못 맞히고 넘어감</th><th>용돈 초과</th>
+    </tr></thead><tbody>
+      ${Object.entries(r.stageStats||{}).map(([sid,st])=>`
+        <tr><td><b>${esc(sid)}</b></td>
+          <td class="lv ${LEVEL_CLASS[st.level]||""}">${esc(st.level)}</td>
+          <td>${st.wrong}</td><td>${st.ladder}</td><td>${st.passed}</td><td>${st.overBudget}</td></tr>`).join("")}
+    </tbody></table>
+
+    <h2>세션 기록 (최신 순)</h2>
+    ${r.sessions.map(s=>`
+      <div class="sess">
+        <h3>${esc(s.at)} · ${Math.round((s.durationSec||0)/60)}분</h3>
+        <div class="meta">도와준 횟수 ${s.helpCount} · 완료 ${(s.cleared||[]).join(", ")||"없음"}
+          ${s.safetyCount?` · <b style="color:var(--rose)">부적절한 말 ${s.safetyCount}회</b>`:""}</div>
+        ${(s.log||[]).map(e=>`
+          <div class="ev"><div class="t">${e.t}s</div>
+            <div class="k ${esc(e.event)}">${esc(EVENT_KO[e.event]||e.event)}</div>
+            <div class="d">${detail(e)}</div></div>`).join("")}
+      </div>`).join("")}`;
+}
+
+$("go").onclick = () => {
+  const id = $("lid").value.trim();
+  if(!id) return;
+  localStorage.setItem("mormi_teacher_last", id);
+  $("hw").textContent = `${location.origin}/cafe?learner=${id}`;
+  load(id);
+};
+$("lid").onkeydown = (e)=>{ if(e.key==="Enter") $("go").click(); };
+
+const q = new URLSearchParams(location.search).get("learner") || localStorage.getItem("mormi_teacher_last");
+if(q){ $("lid").value = q; $("go").click(); }
+</script>
+</body>
+</html>

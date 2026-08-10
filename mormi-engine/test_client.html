@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>모르미 테스트 클라이언트</title>
+<style>
+  :root {
+    --bg: #f4f1ea; --panel: #ffffff; --ink: #2b2a28; --muted: #8a857c;
+    --mormi: #eef3ff; --mormi-ink: #23407a; --child: #2b6e4f; --child-ink: #fff;
+    --line: #e5e0d6; --accent: #f0b429; --radius: 14px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Pretendard", "Malgun Gothic", sans-serif; background: var(--bg); color: var(--ink); height: 100vh; display: flex; flex-direction: column; }
+  header { display: flex; align-items: center; gap: 12px; padding: 12px 18px; background: var(--panel); border-bottom: 1px solid var(--line); }
+  #face { font-size: 34px; transition: transform .25s; }
+  #face.widen { transform: scale(1.35); }
+  header .meta { font-size: 13px; color: var(--muted); }
+  header .meta b { color: var(--ink); }
+  #ladder { display: inline-flex; gap: 3px; vertical-align: middle; }
+  #ladder span { width: 9px; height: 9px; border-radius: 50%; background: var(--line); }
+  #ladder span.on { background: var(--accent); }
+  #restart { margin-left: auto; border: 1px solid var(--line); background: #faf8f3; border-radius: 8px; padding: 7px 14px; cursor: pointer; font-size: 13px; }
+  main { flex: 1; display: flex; min-height: 0; }
+  #chatcol { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+  #log { flex: 1; overflow-y: auto; padding: 18px; display: flex; flex-direction: column; gap: 10px; }
+  .bubble { max-width: 72%; padding: 10px 14px; border-radius: var(--radius); line-height: 1.5; font-size: 15px; white-space: pre-wrap; }
+  .mormi { background: var(--mormi); color: var(--mormi-ink); align-self: flex-start; border-bottom-left-radius: 4px; }
+  .child { background: var(--child); color: var(--child-ink); align-self: flex-end; border-bottom-right-radius: 4px; }
+  .sys { align-self: center; font-size: 12px; color: var(--muted); background: none; }
+  #inputbar { padding: 12px 18px; background: var(--panel); border-top: 1px solid var(--line); display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  #inputbar input[type=text] { flex: 1; min-width: 200px; padding: 11px 14px; border: 1px solid var(--line); border-radius: 10px; font-size: 15px; outline: none; }
+  button.act { padding: 11px 18px; border: none; border-radius: 10px; background: var(--child); color: #fff; font-size: 14px; cursor: pointer; }
+  button.act.alt { background: #faf8f3; color: var(--ink); border: 1px solid var(--line); }
+  button.act.choice { background: var(--mormi); color: var(--mormi-ink); border: 1px solid #cfdcf7; font-size: 16px; }
+  button.act:disabled { opacity: .4; cursor: default; }
+  aside { width: 290px; border-left: 1px solid var(--line); background: var(--panel); padding: 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 18px; }
+  aside h3 { font-size: 12px; letter-spacing: .08em; color: var(--muted); text-transform: uppercase; margin-bottom: 8px; }
+  #cards { display: flex; gap: 8px; }
+  #cards .card { flex: 1; text-align: center; padding: 14px 0; border: 1.5px solid var(--line); border-radius: 10px; font-size: 20px; font-weight: 700; background: #fffdf7; }
+  #stars { display: flex; flex-direction: column; gap: 8px; }
+  #stars .note { font-size: 13px; line-height: 1.45; background: #fff8e1; border: 1px solid #f3e2ab; border-radius: 10px; padding: 9px 11px; }
+  #stars .note small { color: var(--muted); display: block; margin-top: 3px; }
+  #stars .note.new { animation: pop .5s; }
+  @keyframes pop { 0% { transform: scale(.85); } 60% { transform: scale(1.06); } 100% { transform: scale(1); } }
+  #stampbox { font-size: 17px; font-weight: 700; text-align: center; color: #a9741a; }
+  #report { font-size: 12.5px; line-height: 1.5; color: #555; display: flex; flex-direction: column; gap: 6px; }
+  #report .r { border-left: 3px solid var(--line); padding-left: 8px; }
+  #report .r.중간 { border-color: var(--accent); }
+  #report .r.높음, #report .r.최우선 { border-color: #d64545; }
+  #err { color: #c0392b; font-size: 13px; padding: 6px 18px; display: none; }
+</style>
+</head>
+<body>
+<header>
+  <span id="face">🤖</span>
+  <div>
+    <div style="font-weight:700">모르미 <span id="moodlabel" style="font-weight:400;color:var(--muted);font-size:13px"></span></div>
+    <div class="meta">표현 사다리 <span id="ladder"><span></span><span></span><span></span><span></span></span>
+      · <span id="elapsed">0</span>초</div>
+  </div>
+  <button id="restart">새 세션</button>
+</header>
+<div id="err"></div>
+<main>
+  <div id="chatcol">
+    <div id="log"></div>
+    <div id="inputbar"></div>
+  </div>
+  <aside>
+    <div><h3>책상 카드</h3><div id="cards"></div></div>
+    <div><h3>⭐ 별노트</h3><div id="stars"><span style="font-size:13px;color:var(--muted)">아직 없어요</span></div></div>
+    <div id="stampbox"></div>
+    <div><h3>리포트 (부모용)</h3><div id="report"><span style="color:var(--muted)">세션 진행 중…</span></div></div>
+  </aside>
+</main>
+<script>
+const API = location.origin.startsWith("http") ? location.origin : "http://localhost:8000";
+const MOODS = { idle:["🤖","두리번"], confident:["😎","자신만만"], puzzled:["🤔","갸우뚱"], aha:["🤩","깨달음!"], shy:["😳","시무룩"], happy:["😊","신남"] };
+let sid = null, busy = false;
+
+const $ = id => document.getElementById(id);
+function bubble(cls, text) {
+  if (!text) return;
+  const d = document.createElement("div");
+  d.className = "bubble " + cls; d.textContent = text;
+  $("log").appendChild(d); $("log").scrollTop = $("log").scrollHeight;
+}
+function err(m) { const e = $("err"); e.textContent = m; e.style.display = m ? "block" : "none"; }
+
+function render(r) {
+  const [emoji, label] = MOODS[r.mood] || MOODS.idle;
+  $("face").textContent = emoji; $("moodlabel").textContent = label;
+  $("elapsed").textContent = r.elapsedSec ?? 0;
+  [...$("ladder").children].forEach((s, i) => s.classList.toggle("on", i <= (r.ladder ?? 0)));
+  if (r.deskCards) $("cards").innerHTML = r.deskCards.map(c => `<div class="card">${c}</div>`).join("");
+  (r.effects || []).forEach(fx => {
+    if (fx.type === "eye_widen") { $("face").classList.add("widen"); setTimeout(() => $("face").classList.remove("widen"), 600); }
+    if (fx.type === "notebook_write") {
+      if ($("stars").firstElementChild?.tagName === "SPAN") $("stars").innerHTML = "";
+      const n = document.createElement("div"); n.className = "note new";
+      n.innerHTML = `⭐ ${fx.text}` + (fx.coauthored ? `<small>같이 완성한 문장</small>` : "");
+      $("stars").prepend(n);
+    }
+    if (fx.type === "stamp") $("stampbox").textContent = "🏅 참 잘했어요";
+  });
+  if (r.report?.length) $("report").innerHTML = r.report.map(e => `<div class="r ${e.grade}"><b>[${e.grade}]</b> ${e.note}</div>`).join("");
+  bubble("mormi", r.mormi);
+  renderInput(r);
+}
+
+function renderInput(r) {
+  const bar = $("inputbar"); bar.innerHTML = "";
+  const mode = r.input || "mic";
+  if (mode === "mic") {
+    const inp = document.createElement("input"); inp.type = "text"; inp.placeholder = "모르미에게 가르쳐 주세요…"; inp.autofocus = true;
+    const send = mkBtn("보내기", "act", () => { if (inp.value.trim()) turn({ childText: inp.value.trim() }, inp.value.trim()); });
+    inp.addEventListener("keydown", e => { if (e.key === "Enter") send.click(); });
+    const dk = mkBtn("🤷 모르겠어", "act alt", () => turn({ dontKnow: true }, "(모르겠어)"));
+    bar.append(inp, send, dk);
+    inp.focus();
+  } else if (mode === "choices" && r.choices) {
+    r.choices.forEach(c => bar.append(mkBtn(c, "act choice", () => turn({ childText: c, viaTap: true }, c))));
+    bar.append(mkBtn("🤷 모르겠어", "act alt", () => turn({ dontKnow: true }, "(모르겠어)")));
+  } else if (mode === "continue") {
+    bar.append(mkBtn("👉 계속하기", "act", () => turn({ viaTap: true }, null)));
+  } else if (mode === "stamp") {
+    bar.append(mkBtn("✅ 맞아!", "act", () => turn({ childText: "맞아", viaTap: true }, "맞아!")));
+    bar.append(mkBtn("❌ 아니야", "act alt", () => turn({ childText: "아니야", viaTap: true }, "아니야")));
+  } else if (mode === "button") {
+    bar.append(mkBtn("확인", "act", () => turn({ viaTap: true }, null)));
+  } else {
+    bar.append(Object.assign(document.createElement("span"), { textContent: "입력 대기 없음", style: "color:var(--muted);font-size:13px" }));
+  }
+}
+function mkBtn(label, cls, fn) {
+  const b = document.createElement("button"); b.className = cls; b.textContent = label;
+  b.onclick = () => { if (!busy) fn(); }; return b;
+}
+
+async function post(path, body) {
+  busy = true;
+  try {
+    const res = await fetch(API + path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body || {}) });
+    const j = await res.json();
+    if (j.error) throw new Error(j.error);
+    err(""); return j;
+  } finally { busy = false; }
+}
+
+async function start() {
+  $("log").innerHTML = ""; $("stars").innerHTML = '<span style="font-size:13px;color:var(--muted)">아직 없어요</span>';
+  $("stampbox").textContent = ""; $("report").innerHTML = '<span style="color:var(--muted)">세션 진행 중…</span>';
+  try {
+    const r = await post("/session/start");
+    sid = r.sessionId;
+    bubble("sys", "세션 시작 — " + sid.slice(0, 8));
+    render(r);
+  } catch (e) { err("서버 연결 실패: " + e.message + " — uvicorn이 8000 포트에 떠 있는지 확인"); }
+}
+
+async function turn(body, echo) {
+  if (echo) bubble("child", echo);
+  $("inputbar").querySelectorAll("button,input").forEach(el => el.disabled = true);
+  try {
+    render(await post("/session/turn", { sessionId: sid, childText: "", dontKnow: false, viaTap: false, ...body }));
+  } catch (e) { err("턴 실패: " + e.message); }
+}
+
+$("restart").onclick = start;
+start();
+</script>
+</body>
+</html>

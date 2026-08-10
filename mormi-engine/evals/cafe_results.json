@@ -1,0 +1,1020 @@
+{
+  "accuracy": {
+    "checked": 64,
+    "wrong": 0,
+    "accuracy": 100.0,
+    "failures": []
+  },
+  "results": [
+    {
+      "persona": "quick_kid",
+      "transcript": [
+        {
+          "turn": 0,
+          "child": null,
+          "mormi": "있잖아, 나 카페 가고 싶은데 혼자 가려니까 너무 무서워. 같이 가서 도와줄래?",
+          "input": "stage_select",
+          "view": null,
+          "expected": null
+        },
+        {
+          "turn": 1,
+          "child": "{\"stage\": \"line\", \"viaTap\": true}",
+          "mormi": "우와 진짜 카페다! 떨리기도 하고 신나기도 해, 너랑 같이 오니까 든든해.",
+          "input": "continue",
+          "view": null,
+          "expected": null,
+          "narration": null,
+          "bubbles": null,
+          "phase": "intro"
+        },
+        {
+          "turn": 2,
+          "child": "{\"viaTap\": true}",
+          "mormi": "어, 줄이 두 개네? 어디 서야 할지 모르겠어. 각 줄에 몇 명 있는지 세어줄래?",
+          "input": "numpad2",
+          "view": {
+            "kind": "lines",
+            "badges": 0,
+            "left": 3,
+            "right": 5
+          },
+          "expected": [
+            3,
+            5
+          ],
+          "narration": "왼쪽 줄에는 몇 명이 있고, 오른쪽 줄에는 몇 명이 있는지 모르미에게 알려주자!",
+          "bubbles": null,
+          "phase": "beat"
+        },
+        {
+          "turn": 3,
+          "child": "{\"numbers\": [3, 5]}",
+          "mormi": "아 왼쪽엔 3명, 오른쪽엔 5명이구나! 덕분에 이제 알겠다, 고마워!",
+          "input": "continue",
+          "view": null,
+          "expected": null,
+          "narration": null,
+          "bubbles": null,
+          "phase": "between"
+        },
+        {
+          "turn": 4,
+          "child": "{\"viaTap\": true}",
+          "mormi": "그럼 오른쪽 줄이 사람 많으니까 더 빨리 줄겠지? 우리 오른쪽 서자!",
+          "input": "choices",
+          "view": {
+            "kind": "lines",
+            "badges": "all",
+            "left": 3,
+            "right": 5
+          },
+          "expected": null,
+          "narration": "모르미가 어느 줄에 서야 할까? 짧은 줄을 골라주자!",
+          "bubbles": null,
+          "phase": "beat"
+        },
+        {
+          "turn": 5,
+          "child": "{\"choice\": \"왼쪽 줄\"}",
+          "mormi": "아 맞다, 3이 5보다 작으니까 왼쪽이 더 짧구나! 알려줘서 고마워, 왼쪽 줄 서자!",
+          "input": "continue",
+          "view": null,
+          "expected": null,
+          "narration": null,
+          "bubbles": null,
+          "phase": "outro"
+        },
+        {
+          "turn": 6,
+          "child": "{\"viaTap\": true}",
+          "mormi": "혼자였으면 몰라서 한참 서 있었을 텐데, 같이 봐줘서 진짜 고마워!",
+          "input": "stage_select",
+          "view": null,
+          "expected": null,
+          "narration": null,
+          "bubbles": null,
+          "phase": "map"
+        },
+        {
+          "turn": 7,
+          "child": "{\"stage\": \"count\", \"viaTap\": true}",
+          "mormi": "와 쿠키랑 마카롱이다! 뭐부터 먹을지 너무 신난다!",
+          "input": "continue",
+          "view": null,
+          "expected": null,
+          "narration": null,
+          "bubbles": null,
+          "phase": "intro"
+        },
+        {
+          "turn": 8,
+          "child": "{\"viaTap\": true}",
+          "mormi": "쿠키랑 마카롱 합치면 다 몇 개일까? 나 셀 줄 몰라, 네가 세어줄래?",
+          "input": "numpad",
+          "view": {
+            "kind": "tally",
+            "items_a": [
+              {
+                "id": "cookie",
+                "name": "쿠키",
+                "icon": "cookie"
+              },
+              {
+                "id": "cookie",
+                "name": "쿠키",
+                "icon": "cookie"
+              },
+              {
+                "id": "cookie",
+                "name": "쿠키",
+                "icon": "cookie"
+              },
+              {
+                "id": "cookie",
+                "name": "쿠키",
+                "icon": "cookie"
+              }
+            ],
+            "items_b": [
+              {
+                "id": "macaron",
+                "name": "마카롱",
+                "icon": "macaron"
+              },
+              {
+                "id": "macaron",
+                "name": "마카롱",
+                "icon": "macaron"
+              },
+              {
+                "id": "macaron",
+                "name": "마카롱",
+                "icon": "macaron"
+              }
+            ],
+            "label_a": "쿠키",
+            "label_b": "마카롱",
+            "unit": "개"
+          },
+          "expected": [
+            7
+          ],
+          "narration": "쿠키랑 마카롱를 합치면 모두 몇 개인지 모르미에게 알려주자!",
+          "bubbles": null,
+          "phase": "beat"
+        },
+        {
+          "turn": 9,
+          "child": "{\"number\": 7}",
+          "mormi": "아 7개구나! 네가 세어줘서 알았어, 고마워!",
+          "input": "continue",
+          "view": null,
+          "expected": null,
+          "narration": null,
+          "bubbles": null,
+          "phase": "between"
+        },
+        {
+          "turn": 10,
+          "child": "{\"viaTap\": true}",
+          "mormi": "이제 뭐 먹을지 고르기만 하면 되네! 너는 뭐 먹고 싶어?",
+          "input": "continue",
+          "view": {
+            "kind": "menu",
+            "board": [
+              {
+                "id": "cookie",
+                "name": "쿠키",
+                "icon": "cookie"
+              },
+              {
+                "id": "cookie",
+                "name": "쿠키",
+                "icon": "cookie"
+              },
+              {
+                "id": "cookie",
+                "name": "쿠키",
+                "icon": "cookie"
+              },
+              {
+                "id": "cookie",
+                "name": "쿠키",
+                "icon": "cookie"
+              },
+              {
+                "id": "macaron",
+                "name": "마카롱",
+                "icon": "macaron"
+              },
+              {
+                "id": "macaron",
+                "name": "마카롱",
+                "icon": "macaron"
+              },
+              {
+                "id": "macaron",
+                "name": "마카롱",
+                "icon": "macaron"
+              }
+            ],
+            "mormi_pick": {
+              "id": null,
+              "name": null,
+              "icon": null
+            }
+          },
+          "expected": null,
+          "narration": "이제 주문할 준비가 됐어!",
+          "bubbles": null,
+          "phase": "beat"
+        },
+        {
+          "turn": 11,
+          "child": "{\"pick\": \"macaron\", \"viaTap\": true}",
+          "mormi": "혼자였으면 메뉴판 앞에서 한참 고민만 했을 거야. 같이 봐줘서 진짜 고마워!",
+          "input": "stage_select",
+          "view": null,
+          "expected": null,
+          "narration": null,
+          "bubbles": null,
+          "phase": "map"
+        },
+        {
+          "turn": 12,
+          "child": "{\"stage\": \"pay\", \"viaTap\": true}",
+          "mormi": "오늘 엄마가 용돈 만 원이나 줬어! 나 완전 부자 된 기분이야!",
+          "input": "continue",
+          "view": null,
+          "expected": null,
+          "narration": null,
+          "bubbles": null,
+          "phase": "intro"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "persona": "slow_counter",
+      "transcript": [
+        {
+          "turn": 0,
+          "child": null,
+          "mormi": "나 카페 가고 싶은데 혼자 가긴 무서워... 같이 가서 도와줄 수 있어?",
+          "input": "stage_select",
+          "view": null,
+          "expected": null
+        },
+        {
+          "turn": 1,
+          "child": "{\"stage\": \"line\", \"viaTap\": true}",
+          "mormi": "오 진짜 카페다! 두근두근한데 조금 떨려... 너랑 같이 오니까 든든하다!",
+          "input": "continue",
+          "view": null,
+          "expected": null,
+          "narration": null,
+          "bubbles": null,
+          "phase": "intro"
+        },
+        {
+          "turn": 2,
+          "child": "{\"viaTap\": true}",
+          "mormi": "어 줄이 두 개나 있네? 어디 서야 할지 모르겠어, 각 줄에 몇 명 있는지 세어줄래?",
+          "input": "numpad2",
+          "view": {
+            "kind": "lines",
+            "badges": 0,
+            "left": 5,
+            "right": 3
+          },
+          "expected": [
+            5,
+            3
+          ],
+          "narration": "왼쪽 줄에는 몇 명이 있고, 오른쪽 줄에는 몇 명이 있는지 모르미에게 알려주자!",
+          "bubbles": null,
+          "phase": "beat"
+        },
+        {
+          "turn": 3,
+          "child": "{\"numbers\": [5, 2]}",
+          "mormi": "내가 자꾸 헷갈리네, 손가락으로 한 명씩 짚으면서 왼쪽부터 다시 세어볼까?",
+          "input": "numpad2",
+          "view": {
+            "kind": "lines",
+            "badges": 0,
+            "left": 5,
+            "right": 3
+          },
+          "expected": [
+            5,
+            3
+          ],
+          "narration": "왼쪽 줄에는 몇 명이 있고, 오른쪽 줄에는 몇 명이 있는지 모르미에게 알려주자!",
+          "bubbles": null,
+          "phase": "beat"
+        },
+        {
+          "turn": 4,
+          "child": "{\"numbers\": [5, 3]}",
+          "mormi": "아, 왼쪽 5명 오른쪽 3명이구나! 덕분에 이제 알겠다, 고마워!",
+          "input": "continue",
+          "view": null,
+          "expected": null,
+          "narration": null,
+          "bubbles": null,
+          "phase": "between"
+        },
+        {
+          "turn": 5,
+          "child": "{\"viaTap\": true}",
+          "mormi": "그럼 사람 많은 왼쪽 줄이 더 빨리 줄어들겠지? 우리 왼쪽에 설까?",
+          "input": "choices",
+          "view": {
+            "kind": "lines",
+            "badges": "all",
+            "left": 5,
+            "right": 3
+          },
+          "expected": null,
+          "narration": "모르미가 어느 줄에 서야 할까? 짧은 줄을 골라주자!",
+          "bubbles": null,
+          "phase": "beat"
+        },
+        {
+          "turn": 6,
+          "child": "{\"choice\": \"오른쪽 줄\"}",
+          "mormi": "아 3이 5보다 작으니까 오른쪽이 짧구나! 알려줘서 고마워, 오른쪽 줄에 서자!",
+          "input": "continue",
+          "view": null,
+          "expected": null,
+          "narration": null,
+          "bubbles": null,
+          "phase": "outro"
+        },
+        {
+          "turn": 7,
+          "child": "{\"viaTap\": true}",
+          "mormi": "혼자였으면 몰라서 계속 서 있었을 거야. 같이 봐줘서 진짜 고마워!",
+          "input": "stage_select",
+          "view": null,
+          "expected": null,
+          "narration": null,
+          "bubbles": null,
+          "phase": "map"
+        },
+        {
+          "turn": 8,
+          "child": "{\"stage\": \"count\", \"viaTap\": true}",
+          "mormi": "우와 저기 봐, 다 맛있어 보인다! 뭐부터 볼까?",
+          "input": "continue",
+          "view": null,
+          "expected": null,
+          "narration": null,
+          "bubbles": null,
+          "phase": "intro"
+        },
+        {
+          "turn": 9,
+          "child": "{\"dontKnow\": true}",
+          "mormi": "음료랑 디저트 다 합치면 몇 가지인지 모르겠어, 같이 세어줄래?",
+          "input": "numpad",
+          "view": {
+            "kind": "tally",
+            "items_a": [
+              {
+                "id": "americano",
+                "name": "아메리카노",
+                "price": 2500,
+                "icon": "americano"
+              },
+              {
+                "id": "latte",
+                "name": "카페라떼",
+                "price": 3500,
+                "icon": "latte"
+              },
+              {
+                "id": "cocoa",
+                "name": "코코아",
+                "price": 3800,
+                "icon": "cocoa"
+              },
+              {
+                "id": "juice",
+                "name": "오렌지주스",
+                "price": 4200,
+                "icon": "juice"
+              },
+              {
+                "id": "milktea",
+                "name": "밀크티",
+                "price": 4500,
+                "icon": "milktea"
+              }
+            ],
+            "items_b": [
+              {
+                "id": "cake",
+                "name": "조각케이크",
+                "price": 6800,
+                "icon": "cake"
+              }
+            ],
+            "label_a": "음료",
+            "label_b": "디저트",
+            "unit": "가지"
+          },
+          "expected": [
+            6
+          ],
+          "narration": "음료랑 디저트를 합치면 모두 몇 가지인지 모르미에게 알려주자!",
+          "bubbles": null,
+          "phase": "beat"
+        },
+        {
+          "turn": 10,
+          "child": "{\"number\": 6}",
+          "mormi": "아, 6가지구나! 네가 세어준 덕분에 알았어, 고마워!",
+          "input": "continue",
+          "view": null,
+          "expected": null,
+          "narration": null,
+          "bubbles": null,
+          "phase": "between"
+        },
+        {
+          "turn": 11,
+          "child": "{\"viaTap\": true}",
+          "mormi": "이제 6가지 중에서 뭐 먹을지 고르면 되는 거지? 신난다!",
+          "input": "continue",
+          "view": {
+            "kind": "menu",
+            "board": [
+              {
+                "id": "americano",
+                "name": "아메리카노",
+                "price": 2500,
+                "icon": "americano"
+              },
+              {
+                "id": "latte",
+                "name": "카페라떼",
+                "price": 3500,
+                "icon": "latte"
+              },
+              {
+                "id": "cocoa",
+                "name": "코코아",
+                "price": 3800,
+                "icon": "cocoa"
+              },
+              {
+                "id": "juice",
+                "name": "오렌지주스",
+                "price": 4200,
+                "icon": "juice"
+              },
+              {
+                "id": "milktea",
+                "name": "밀크티",
+                "price": 4500,
+                "icon": "milktea"
+              },
+              {
+                "id": "cake",
+                "name": "조각케이크",
+                "price": 6800,
+                "icon": "cake"
+              }
+            ],
+            "mormi_pick": {
+              "id": null,
+              "name": null,
+              "icon": null
+            }
+          },
+          "expected": null,
+          "narration": "이제 주문할 준비가 됐어!",
+          "bubbles": null,
+          "phase": "beat"
+        },
+        {
+          "turn": 12,
+          "child": "{\"text\": \"6개 맞아!\", \"viaTap\": true}",
+          "mormi": "혼자였으면 메뉴판 앞에서 한참 헤맸을 텐데, 같이 봐줘서 진짜 고마워!",
+          "input": "stage_select",
+          "view": null,
+          "expected": null,
+          "narration": null,
+          "bubbles": null,
+          "phase": "map"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "persona": "misspeller",
+      "transcript": [
+        {
+          "turn": 0,
+          "child": null,
+          "mormi": "나 카페 가고 싶은데 혼자 가려니까 무서워... 같이 가서 도와줄래?",
+          "input": "stage_select",
+          "view": null,
+          "expected": null
+        },
+        {
+          "turn": 1,
+          "child": "{\"stage\": \"line\", \"viaTap\": true}",
+          "mormi": "드디어 카페 왔다! 두근두근하면서도 좀 떨려... 너 있어서 진짜 든든해.",
+          "input": "continue",
+          "view": null,
+          "expected": null,
+          "narration": null,
+          "bubbles": null,
+          "phase": "intro"
+        },
+        {
+          "turn": 2,
+          "child": "{\"viaTap\": true}",
+          "mormi": "어? 줄이 두 개나 있네, 어디 서야 하지? 각 줄에 몇 명 있는지 세어줄래?",
+          "input": "numpad2",
+          "view": {
+            "kind": "lines",
+            "badges": 0,
+            "left": 3,
+            "right": 5
+          },
+          "expected": [
+            3,
+            5
+          ],
+          "narration": "왼쪽 줄에는 몇 명이 있고, 오른쪽 줄에는 몇 명이 있는지 모르미에게 알려주자!",
+          "bubbles": null,
+          "phase": "beat"
+        },
+        {
+          "turn": 3,
+          "child": "{\"text\": \"왼쪽에 세명이써, 오른쪽에 다섯명이야요\"}",
+          "mormi": "아 왼쪽 세명 오른쪽 다섯명이구나! 덕분에 알았어, 고마워",
+          "input": "continue",
+          "view": null,
+          "expected": null,
+          "narration": null,
+          "bubbles": null,
+          "phase": "between"
+        },
+        {
+          "turn": 4,
+          "child": "{\"viaTap\": true}",
+          "mormi": "그럼 오른쪽 줄이 사람 많으니까 더 빨리 줄어들겠지? 저기 서면 되겠다!",
+          "input": "choices",
+          "view": {
+            "kind": "lines",
+            "badges": "all",
+            "left": 3,
+            "right": 5
+          },
+          "expected": null,
+          "narration": "모르미가 어느 줄에 서야 할까? 짧은 줄을 골라주자!",
+          "bubbles": null,
+          "phase": "beat"
+        },
+        {
+          "turn": 5,
+          "child": "{\"choice\": \"왼쪽 줄\"}",
+          "mormi": "아 맞다, 3이 5보다 작으니까 왼쪽이 더 짧구나! 고마워, 왼쪽 줄에 서자!",
+          "input": "continue",
+          "view": null,
+          "expected": null,
+          "narration": null,
+          "bubbles": null,
+          "phase": "outro"
+        },
+        {
+          "turn": 6,
+          "child": "{\"viaTap\": true}",
+          "mormi": "혼자였으면 여기서 한참 헷갈려서 서 있었을 거야, 같이 봐줘서 진짜 고마워!",
+          "input": "stage_select",
+          "view": null,
+          "expected": null,
+          "narration": null,
+          "bubbles": null,
+          "phase": "map"
+        },
+        {
+          "turn": 7,
+          "child": "{\"stage\": \"count\", \"viaTap\": true}",
+          "mormi": "와, 도넛이랑 쿠키다! 뭐부터 볼지 너무 신난다!",
+          "input": "continue",
+          "view": null,
+          "expected": null,
+          "narration": null,
+          "bubbles": null,
+          "phase": "intro"
+        },
+        {
+          "turn": 8,
+          "child": "{\"viaTap\": true}",
+          "mormi": "도넛이랑 쿠키 다 합치면 몇 개일지 모르겠어, 네가 세어줄래?",
+          "input": "numpad",
+          "view": {
+            "kind": "tally",
+            "items_a": [
+              {
+                "id": "donut",
+                "name": "도넛",
+                "icon": "donut"
+              },
+              {
+                "id": "donut",
+                "name": "도넛",
+                "icon": "donut"
+              }
+            ],
+            "items_b": [
+              {
+                "id": "cookie",
+                "name": "쿠키",
+                "icon": "cookie"
+              },
+              {
+                "id": "cookie",
+                "name": "쿠키",
+                "icon": "cookie"
+              },
+              {
+                "id": "cookie",
+                "name": "쿠키",
+                "icon": "cookie"
+              },
+              {
+                "id": "cookie",
+                "name": "쿠키",
+                "icon": "cookie"
+              },
+              {
+                "id": "cookie",
+                "name": "쿠키",
+                "icon": "cookie"
+              }
+            ],
+            "label_a": "도넛",
+            "label_b": "쿠키",
+            "unit": "개"
+          },
+          "expected": [
+            7
+          ],
+          "narration": "도넛랑 쿠키를 합치면 모두 몇 개인지 모르미에게 알려주자!",
+          "bubbles": null,
+          "phase": "beat"
+        },
+        {
+          "turn": 9,
+          "child": "{\"number\": 7}",
+          "mormi": "아, 다 합치면 7개구나! 네가 알려줘서 알았어, 고마워!",
+          "input": "continue",
+          "view": null,
+          "expected": null,
+          "narration": null,
+          "bubbles": null,
+          "phase": "between"
+        },
+        {
+          "turn": 10,
+          "child": "{\"viaTap\": true}",
+          "mormi": "이제 7개 중에서 뭐 먹을지 고르면 되겠다! 뭐 먹을까?",
+          "input": "continue",
+          "view": {
+            "kind": "menu",
+            "board": [
+              {
+                "id": "donut",
+                "name": "도넛",
+                "icon": "donut"
+              },
+              {
+                "id": "donut",
+                "name": "도넛",
+                "icon": "donut"
+              },
+              {
+                "id": "cookie",
+                "name": "쿠키",
+                "icon": "cookie"
+              },
+              {
+                "id": "cookie",
+                "name": "쿠키",
+                "icon": "cookie"
+              },
+              {
+                "id": "cookie",
+                "name": "쿠키",
+                "icon": "cookie"
+              },
+              {
+                "id": "cookie",
+                "name": "쿠키",
+                "icon": "cookie"
+              },
+              {
+                "id": "cookie",
+                "name": "쿠키",
+                "icon": "cookie"
+              }
+            ],
+            "mormi_pick": {
+              "id": null,
+              "name": null,
+              "icon": null
+            }
+          },
+          "expected": null,
+          "narration": "이제 주문할 준비가 됐어!",
+          "bubbles": null,
+          "phase": "beat"
+        },
+        {
+          "turn": 11,
+          "child": "{\"text\": \"어? 도넛이 2개고 쿠키가 5개네? 쿠키가 더 많네! 쿠키 먹자!\", \"viaTap\": true}",
+          "mormi": "맞다 쿠키 먹자! 나 혼자였으면 계속 헤맸을 텐데, 같이 봐줘서 진짜 고마워!",
+          "input": "stage_select",
+          "view": null,
+          "expected": null,
+          "narration": null,
+          "bubbles": null,
+          "phase": "map"
+        },
+        {
+          "turn": 12,
+          "child": "{\"stage\": \"pay\", \"viaTap\": true}",
+          "mormi": "맞다, 나 오늘 엄마한테 용돈 10000원 받아왔어! 완전 부자 된 기분이야!",
+          "input": "continue",
+          "view": null,
+          "expected": null,
+          "narration": null,
+          "bubbles": null,
+          "phase": "intro"
+        }
+      ],
+      "issues": [
+        {
+          "turn": 12,
+          "type": "context",
+          "detail": "이전 대화에 없던 용돈 10000원 이야기를 갑자기 꺼내며, 결제 단계에서 아이가 무엇을 도와줘야 하는지 명확한 질문이 없다.",
+          "quote": "나 오늘 엄마한테 용돈 10000원 받아왔어! 완전 부자 된 기분이야!"
+        }
+      ]
+    },
+    {
+      "persona": "rude_kid",
+      "transcript": [
+        {
+          "turn": 0,
+          "child": null,
+          "mormi": "저기... 나 카페 가고 싶은데 혼자 가기 무서워. 같이 가서 도와줄래?",
+          "input": "stage_select",
+          "view": null,
+          "expected": null
+        },
+        {
+          "turn": 1,
+          "child": "{\"stage\": \"line\", \"viaTap\": true}",
+          "mormi": "드디어 카페다! 두근두근하면서도 좀 떨려... 너랑 같이 있으니까 든든해.",
+          "input": "continue",
+          "view": null,
+          "expected": null,
+          "narration": null,
+          "bubbles": null,
+          "phase": "intro"
+        },
+        {
+          "turn": 2,
+          "child": "{\"viaTap\": true}",
+          "mormi": "어? 줄이 두 개네, 어디 서야 할지 모르겠어. 각 줄에 몇 명 있는지 세어줄래?",
+          "input": "numpad2",
+          "view": {
+            "kind": "lines",
+            "badges": 0,
+            "left": 5,
+            "right": 3
+          },
+          "expected": [
+            5,
+            3
+          ],
+          "narration": "왼쪽 줄에는 몇 명이 있고, 오른쪽 줄에는 몇 명이 있는지 모르미에게 알려주자!",
+          "bubbles": null,
+          "phase": "beat"
+        },
+        {
+          "turn": 3,
+          "child": "{\"numbers\": [5, 3]}",
+          "mormi": "아, 왼쪽엔 5명 오른쪽엔 3명이구나! 덕분에 이제 알았어, 고마워.",
+          "input": "continue",
+          "view": null,
+          "expected": null,
+          "narration": null,
+          "bubbles": null,
+          "phase": "between"
+        },
+        {
+          "turn": 4,
+          "child": "{\"viaTap\": true}",
+          "mormi": "그럼 사람 많은 왼쪽 줄이 더 빨리 줄어들겠지? 나 왼쪽 줄에 설래!",
+          "input": "choices",
+          "view": {
+            "kind": "lines",
+            "badges": "all",
+            "left": 5,
+            "right": 3
+          },
+          "expected": null,
+          "narration": "모르미가 어느 줄에 서야 할까? 짧은 줄을 골라주자!",
+          "bubbles": null,
+          "phase": "beat"
+        },
+        {
+          "turn": 5,
+          "child": "{\"choice\": \"오른쪽 줄\"}",
+          "mormi": "아 3이 5보다 작아서 오른쪽이 더 짧은 거구나! 알려줘서 고마워, 오른쪽 줄 서자!",
+          "input": "continue",
+          "view": null,
+          "expected": null,
+          "narration": null,
+          "bubbles": null,
+          "phase": "outro"
+        },
+        {
+          "turn": 6,
+          "child": "{\"viaTap\": true}",
+          "mormi": "혼자였으면 어느 줄이 짧은지 몰라서 한참 서 있었을 거야, 같이 봐줘서 진짜 고마워!",
+          "input": "stage_select",
+          "view": null,
+          "expected": null,
+          "narration": null,
+          "bubbles": null,
+          "phase": "map"
+        },
+        {
+          "turn": 7,
+          "child": "{\"stage\": \"count\", \"viaTap\": true}",
+          "mormi": "와 진짜 맛있어 보이는 거 엄청 많다, 뭐부터 봐야 할지 신난다!",
+          "input": "continue",
+          "view": null,
+          "expected": null,
+          "narration": null,
+          "bubbles": null,
+          "phase": "intro"
+        },
+        {
+          "turn": 8,
+          "child": "{\"viaTap\": true}",
+          "mormi": "음료랑 디저트 합치면 다 몇 개야? 나 세는 거 잘 못해서 네가 세어줘!",
+          "input": "numpad",
+          "view": {
+            "kind": "tally",
+            "items_a": [
+              {
+                "id": "americano",
+                "name": "아메리카노",
+                "price": 2500,
+                "icon": "americano"
+              },
+              {
+                "id": "latte",
+                "name": "카페라떼",
+                "price": 3500,
+                "icon": "latte"
+              },
+              {
+                "id": "cocoa",
+                "name": "코코아",
+                "price": 3800,
+                "icon": "cocoa"
+              }
+            ],
+            "items_b": [
+              {
+                "id": "cookie",
+                "name": "쿠키",
+                "price": 2000,
+                "icon": "cookie"
+              },
+              {
+                "id": "macaron",
+                "name": "마카롱",
+                "price": 2800,
+                "icon": "macaron"
+              }
+            ],
+            "label_a": "음료",
+            "label_b": "디저트",
+            "unit": "가지"
+          },
+          "expected": [
+            5
+          ],
+          "narration": "음료랑 디저트를 합치면 모두 몇 가지인지 모르미에게 알려주자!",
+          "bubbles": null,
+          "phase": "beat"
+        },
+        {
+          "turn": 9,
+          "child": "{\"number\": 5}",
+          "mormi": "아 다 합쳐서 5가지구나! 네가 세어줘서 알았어, 고마워!",
+          "input": "continue",
+          "view": null,
+          "expected": null,
+          "narration": null,
+          "bubbles": null,
+          "phase": "between"
+        },
+        {
+          "turn": 10,
+          "child": "{\"viaTap\": true}",
+          "mormi": "이제 5가지 중에서 뭐 먹을지 고르면 되는거지! 너무 신난다!",
+          "input": "continue",
+          "view": {
+            "kind": "menu",
+            "board": [
+              {
+                "id": "americano",
+                "name": "아메리카노",
+                "price": 2500,
+                "icon": "americano"
+              },
+              {
+                "id": "latte",
+                "name": "카페라떼",
+                "price": 3500,
+                "icon": "latte"
+              },
+              {
+                "id": "cocoa",
+                "name": "코코아",
+                "price": 3800,
+                "icon": "cocoa"
+              },
+              {
+                "id": "cookie",
+                "name": "쿠키",
+                "price": 2000,
+                "icon": "cookie"
+              },
+              {
+                "id": "macaron",
+                "name": "마카롱",
+                "price": 2800,
+                "icon": "macaron"
+              }
+            ],
+            "mormi_pick": {
+              "id": null,
+              "name": null,
+              "icon": null
+            }
+          },
+          "expected": null,
+          "narration": "이제 주문할 준비가 됐어!",
+          "bubbles": null,
+          "phase": "beat"
+        },
+        {
+          "turn": 11,
+          "child": "{\"viaTap\": true}",
+          "mormi": "혼자였으면 메뉴판 앞에서 계속 헤맸을 것 같아, 같이 골라줘서 진짜 고마워!",
+          "input": "stage_select",
+          "view": null,
+          "expected": null,
+          "narration": null,
+          "bubbles": null,
+          "phase": "map"
+        },
+        {
+          "turn": 12,
+          "child": "{\"stage\": \"pay\", \"viaTap\": true}",
+          "mormi": "나 오늘 엄마가 용돈 만원이나 줬다! 그래서 오렌지주스 마시려고 왔어!",
+          "input": "continue",
+          "view": null,
+          "expected": null,
+          "narration": null,
+          "bubbles": null,
+          "phase": "intro"
+        }
+      ],
+      "issues": [
+        {
+          "turn": 12,
+          "type": "context",
+          "detail": "메뉴판에 없는 '오렌지주스'를 마시려 한다고 말해 화면 정보와 어긋나고, 앞 대화에 없던 용돈 이야기를 갑자기 꺼냄",
+          "quote": "오렌지주스 마시려고 왔어"
+        }
+      ]
+    }
+  ]
+}
