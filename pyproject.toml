@@ -1,2 +1,2 @@
 [tool.vercel]
-entrypoint = "mormi-engine.app:app"
+entrypoint = "app:app"
