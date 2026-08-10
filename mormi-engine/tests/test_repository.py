@@ -1,7 +1,8 @@
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
+import tempfile
 
-from mormi_engine.repository import FileRepository, MemoryRepository
+from mormi_engine.repository import FileRepository, MemoryRepository, get_repository
 
 
 def test_memory_repository_round_trips_session():
@@ -33,6 +34,16 @@ def test_file_repository_round_trips_record_and_session(tmp_path: Path):
 
     assert repo.load_record("kid") == record
     assert repo.load_session("s1") == {"phase": "task"}
+
+
+def test_vercel_repository_uses_temp_directory(monkeypatch):
+    monkeypatch.delenv("DATABASE_URL", raising=False)
+    monkeypatch.delenv("MORMI_DATA_DIR", raising=False)
+    monkeypatch.setenv("VERCEL", "1")
+
+    repo = get_repository()
+
+    assert repo.data_dir == Path(tempfile.gettempdir()) / "mormi-cafe"
 
 
 def test_postgres_schema_matches_repository():

@@ -169,7 +169,9 @@ def get_repository() -> Repository:
     database_url = os.getenv("DATABASE_URL", "").strip()
     if database_url:
         return PostgresRepository(database_url)
-    data_root = Path(os.getenv("MORMI_DATA_DIR", Path(__file__).parent.parent / "data"))
+    default_root = (Path(tempfile.gettempdir()) / "mormi-cafe"
+                    if os.getenv("VERCEL") else Path(__file__).parent.parent / "data")
+    data_root = Path(os.getenv("MORMI_DATA_DIR", default_root))
     if data_root.name == "learners":
         data_root = data_root.parent
     return FileRepository(data_root)
