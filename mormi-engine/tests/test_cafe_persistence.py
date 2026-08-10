@@ -20,6 +20,24 @@ def test_cafe_session_continues_from_repository(monkeypatch):
     assert continued.json().get("error") is None
 
 
+def test_cafe_session_continues_from_client_state_when_serverless_session_is_missing(monkeypatch):
+    repo = MemoryRepository()
+    monkeypatch.setattr(api, "CAFE_REPOSITORY", repo)
+    monkeypatch.setenv("MORMI_MOCK", "1")
+    client = TestClient(api.app)
+
+    started = client.post("/cafe/start", json={"learnerId": "kid", "name": "test"})
+    body = started.json()
+    repo.sessions.clear()
+
+    continued = client.post("/cafe/turn", json={
+        "sessionId": body["sessionId"], "state": body["state"], "stage": "line",
+    })
+
+    assert continued.status_code == 200
+    assert "state" in continued.json()
+
+
 def test_missing_cafe_session_returns_stable_expiry_error(monkeypatch):
     monkeypatch.setattr(api, "CAFE_REPOSITORY", MemoryRepository())
     client = TestClient(api.app)

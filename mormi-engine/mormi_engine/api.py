@@ -212,6 +212,7 @@ class CafeStartIn(BaseModel):
 
 class CafeTurnIn(BaseModel):
     sessionId: str
+    state: dict | None = None
     stage: str | None = None
     numbers: list[int] | None = None
     number: int | None = None
@@ -239,22 +240,25 @@ def cafe_start(body: CafeStartIn):
                      "helpThisMonth": rec.get("byMonth", {}).get(time.strftime("%Y-%m"), 0),
                      "earned": [a for a in _achievements() if a["need"] <= rec.get("helpTotal", 0)],
                      "newAchievements": []}
-    return {"sessionId": state["id"], **out}
+    return {"sessionId": state["id"], "state": state, **out}
 
 
 @app.post("/cafe/turn")
 def cafe_turn(body: CafeTurnIn):
     state = CAFE_REPOSITORY.load_session(body.sessionId)
+    if not state and body.state and body.state.get("id") == body.sessionId:
+        state = body.state
+        CAFE_REPOSITORY.create_session(body.sessionId, state.get("learnerId", "guest"), state)
     if not state:
         raise HTTPException(status_code=404, detail={
             "code": "session_expired",
             "message": "세션이 끝났어요. 이름부터 다시 시작해 주세요.",
         })
-    inp = body.model_dump(exclude={"sessionId"})
+    inp = body.model_dump(exclude={"sessionId", "state"})
     state, out = cafe_engine.turn(state, inp)
     CAFE_SESSIONS[body.sessionId] = state
     CAFE_REPOSITORY.save_session(body.sessionId, state)
-    return _with_awards(state, out)
+    return {"state": state, **_with_awards(state, out)}
 
 
 # 테마 = 하나의 스토리라인. 지금은 카페만 완성돼 있고, 마트·편의점은 같은 비트 구조로

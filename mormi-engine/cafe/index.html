@@ -258,7 +258,7 @@ const learnerId =
   (() => { const v = "kid-" + Math.random().toString(36).slice(2,8);
            localStorage.setItem("mormi_learner", v); return v; })();
 
-let S = { sessionId:null, out:null, pad:{a:"",b:""}, slot:"a", pick:null, picks:[],
+let S = { sessionId:null, engineState:null, out:null, pad:{a:"",b:""}, slot:"a", pick:null, picks:[],
   name:"", theme:"cafe", selectedQueue:null };
 
 const ASSET = (n) => `/cafe/assets/${n}.png`;
@@ -556,7 +556,8 @@ function busy(){
 async function send(payload){
   busy();
   try{
-    const out = await api("/cafe/turn", {sessionId:S.sessionId, ...payload});
+    const out = await api("/cafe/turn", {sessionId:S.sessionId, state:S.engineState, ...payload});
+    S.engineState = out.state;
     if(out.error){ toast("연결이 끊겼어. 새로고침 해줘"); return; }
     paint(out);
   }catch(e){ toast("연결이 안 돼. 잠시 뒤 다시 해보자"); }
@@ -597,6 +598,7 @@ async function startPlay(theme){
   show("scrPlay"); busy();
   const out = await api("/cafe/start", {learnerId, name:S.name, theme});
   S.sessionId = out.sessionId;
+  S.engineState = out.state;
   const total = (out.awards && out.awards.helpTotal) || 0;
   $("helpN").dataset.base = total; $("helpN").textContent = total;
   paint(out);
